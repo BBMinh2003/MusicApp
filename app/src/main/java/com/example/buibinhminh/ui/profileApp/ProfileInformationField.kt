@@ -8,8 +8,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -20,24 +20,24 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 @Composable
-fun ProfileInformationField (
+fun ProfileInformationField(
     title: String,
     placeholder: String,
     modifier: Modifier = Modifier,
-    minLines : Int,
-    regex : String = "",
-    errorMessage : String ="",
+    minLines: Int,
+    regex: String = "",
+    errorMessage: String = "",
     initialValue: String = "",
     isValidationEnabled: Boolean = true,
     isEditable: Boolean = true,
     onValidationChange: (Boolean) -> Unit = {}
-){
+) {
     var information by remember { mutableStateOf(initialValue) }
     var isError by remember { mutableStateOf(false) }
 
-    Column (
+    Column(
         modifier = modifier
-    ){
+    ) {
         Text(
             text = title,
             color = MaterialTheme.colorScheme.primary,
@@ -50,10 +50,10 @@ fun ProfileInformationField (
             onValueChange = { value ->
                 if (isEditable) {
                     information = value
-                    if (isValidationEnabled){
+                    if (isValidationEnabled) {
                         isError = !value.matches(regex.toRegex())
                         onValidationChange(isError)
-                    } else{
+                    } else {
                         if (isError) {
                             isError = false
                             onValidationChange(false)
@@ -78,7 +78,8 @@ fun ProfileInformationField (
                     text = placeholder,
                     color = Color.Gray,
                     fontSize = 12.sp
-                ) },
+                )
+            },
             minLines = minLines,
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(12.dp)

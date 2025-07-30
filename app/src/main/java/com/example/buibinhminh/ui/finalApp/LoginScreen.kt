@@ -48,7 +48,7 @@ fun LoginScreen(
     userName: String? = "",
     password: String? = "",
     onSignUpClicked: () -> Unit,
-    onLoginSucess: () -> Unit
+    onLoginSuccess: () -> Unit
 ) {
     var userName by remember { mutableStateOf(userName) }
     var password by remember { mutableStateOf(password) }
@@ -132,7 +132,7 @@ fun LoginScreen(
             onClick = {
                 val user = userList.find { it.username == userName && it.password == password }
                 if (user != null) {
-                    onLoginSucess()
+                    onLoginSuccess()
                 } else {
                     Toast.makeText(context, "Login failed", Toast.LENGTH_SHORT).show()
                 }
@@ -181,5 +181,5 @@ fun LoginScreen(
 )
 @Composable
 fun LoginScreenPreview() {
-    LoginScreen(userList = mutableListOf(), onSignUpClicked = {}, onLoginSucess = {})
+    LoginScreen(userList = mutableListOf(), onSignUpClicked = {}, onLoginSuccess = {})
 }
